@@ -1,0 +1,16 @@
+#!/bin/sh
+# Usage: checkflag 'CYBER266{...}'
+# Only a hash of the flag is stored here, so reading this file won't give it away.
+FLAG_SHA256="c6907f8a440e8a4524542d64f886992e4e674c30b51c7087b89cc3735cb580e4"
+
+if [ "$#" -ne 1 ]; then
+    echo "Usage: checkflag 'CYBER266{...}'   (keep the single quotes)"
+    exit 2
+fi
+
+if [ "$(printf '%s' "$1" | sha256sum | cut -d' ' -f1)" = "$FLAG_SHA256" ]; then
+    echo "Correct! You found both accounts. Submit that flag."
+else
+    echo "Not quite. Check the order (A_B) and that each tag is from the right account."
+    exit 1
+fi
