@@ -5,10 +5,7 @@
 #  Builds on the T1087 tutorial: the same techniques work here, but the
 #  accounts are different, so the tutorial's example output isn't the answer.
 #
-#  Flag format: CYBER266{A_B}
-#    A = tag of the account with admin (sudo) rights
-#    B = tag of the hidden service account that can log in
-#  Every account's comment field holds a "tag=" word; the rest are decoys.
+#  Flag format: CYBER266{A_B}. See README.md for the challenge.
 #
 #  Harmless training target: fake accounts only, no services, no exploits.
 # =============================================================================
@@ -20,8 +17,7 @@ LABEL description="T1087.001 Local Account Discovery CTF (Acme Corp acme-db02)"
 RUN userdel -r ubuntu 2>/dev/null || true
 
 # -----------------------------------------------------------------------------
-# Service accounts (UID < 1000). Only one of them can log in interactively.
-# svc_legacy is a decoy: it says "disabled" and uses /bin/false.
+# Service accounts
 # -----------------------------------------------------------------------------
 RUN useradd -r -U -u 990 -M -d /var/www       -s /usr/sbin/nologin \
         -c "Web app runner,,,,tag=w3b"              svc_web \
@@ -37,8 +33,7 @@ RUN useradd -r -U -u 990 -M -d /var/www       -s /usr/sbin/nologin \
  && chown svc_sync:svc_sync /var/lib/sync && chmod 750 /var/lib/sync
 
 # -----------------------------------------------------------------------------
-# Employees (UID >= 1000). Job titles can mislead: the "IT Administrator"
-# isn't in the sudo group (only adm, which reads logs); the intern is.
+# Employees
 # -----------------------------------------------------------------------------
 RUN useradd -m -U -s /bin/bash -G adm \
         -c "Dana Kim,,,IT Administrator,tag=r00t"   dkim \
@@ -54,8 +49,7 @@ RUN useradd -m -U -s /bin/bash -G adm \
         -c "Student (you!),,,,tag=st4rt"            student \
  && chmod 750 /home/*
 
-# Random, never-shown passwords, so nobody can su into the accounts they
-# discover. root stays locked.
+# Random, never-shown passwords. root stays locked.
 RUN for u in svc_sync dkim eli fpatel gwu hjones student; do \
         echo "$u:$(head -c 24 /dev/urandom | base64)"; \
     done | chpasswd

@@ -61,28 +61,6 @@ The lab includes a checker. Keep the single quotes around the flag:
 checkflag 'CYBER266{tagA_tagB}'
 ```
 
-## Hints
-
-Stuck? Click a hint to open it. Try them in order.
-
-<details>
-<summary>Hint 1: Start with the master list</summary>
-
-Every account on the machine is listed in one file that any user can read. Print the whole thing and look at the comment field: that's where the tags are. Then narrow it down to the two accounts you need.
-</details>
-
-<details>
-<summary>Hint 2: Job titles can lie</summary>
-
-Someone's job title says what they *claim* to be. On Linux, admin rights actually come from membership in one specific group. Look that group up and see who's really in it.
-</details>
-
-<details>
-<summary>Hint 3: Filtering by user ID isn't enough</summary>
-
-Service accounts usually sit below user ID 1000, and most of them can't log in at all. The last field of each line tells you which accounts have a real login shell. Which one of those isn't a person?
-</details>
-
 ## Clean up
 
 When you're finished, type `exit` to leave the lab, then remove it:
