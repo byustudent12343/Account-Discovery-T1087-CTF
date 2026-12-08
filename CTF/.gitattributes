@@ -1,3 +1,0 @@
-# Keep Linux line endings even when the repo is committed from Windows.
-# (Windows-style CRLF line endings can break commands inside a Docker build.)
-* text=auto eol=lf
